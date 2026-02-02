@@ -1,0 +1,412 @@
+/* ===================
+   BASE & RESET
+   =================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(180deg, 
+        #4DD9E0 0%, 
+        #5EE0E5 15%,
+        #7EE8EA 30%,
+        #A8F0EE 45%,
+        #D0F5F0 58%,
+        #F0E4DC 70%,
+        #F5D4C4 82%,
+        #F2C8B4 100%
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ===================
+   BACKGROUND ELEMENTS
+   =================== */
+
+.horizon {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: radial-gradient(ellipse 140% 100% at 50% 100%, 
+        rgba(242, 196, 176, 0.95) 0%, 
+        rgba(245, 206, 187, 0.7) 30%,
+        rgba(232, 221, 212, 0.4) 50%,
+        rgba(232, 221, 212, 0) 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orbs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, 
+        rgba(255, 255, 255, 0.8) 0%, 
+        rgba(78, 205, 196, 0.4) 50%,
+        rgba(78, 205, 196, 0.1) 100%
+    );
+    animation: floatOrb 12s ease-in-out infinite;
+}
+
+.orb-1 { width: 25px; height: 25px; top: 15%; left: 8%; animation-delay: 0s; opacity: 0.7; }
+.orb-2 { width: 15px; height: 15px; top: 55%; left: 5%; animation-delay: 2s; opacity: 0.5; }
+.orb-3 { width: 35px; height: 35px; top: 25%; right: 12%; animation-delay: 4s; opacity: 0.6; }
+.orb-4 { width: 20px; height: 20px; top: 65%; right: 8%; animation-delay: 6s; opacity: 0.5; }
+.orb-5 { width: 12px; height: 12px; top: 40%; left: 15%; animation-delay: 3s; opacity: 0.4; }
+.orb-6 { width: 28px; height: 28px; bottom: 35%; right: 18%; animation-delay: 5s; opacity: 0.5; }
+.orb-7 { width: 18px; height: 18px; bottom: 45%; left: 20%; animation-delay: 7s; opacity: 0.4; }
+
+@keyframes floatOrb {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    33% { transform: translateY(-15px) translateX(8px); }
+    66% { transform: translateY(-8px) translateX(-5px); }
+}
+
+/* ===================
+   MAIN CONTAINER
+   =================== */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+    padding: 20px;
+}
+
+/* ===================
+   VIDEO FRAME & MIXER
+   =================== */
+
+.mixer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.video-frame {
+    background: linear-gradient(145deg, #F5E6D8, #E8D4C4);
+    padding: 12px;
+    border-radius: 16px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.video-screen {
+    width: 340px;
+    height: 190px;
+    background: #1a1a2e;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.video-screen iframe,
+.video-screen video {
+    width: 100%;
+    height: 100%;
+    border: none;
+    object-fit: cover;
+}
+
+.video-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 12px;
+    text-align: center;
+    padding: 20px;
+    gap: 8px;
+}
+
+.video-placeholder .drop-hint {
+    font-size: 24px;
+    opacity: 0.5;
+}
+
+/* ===================
+   PLAYBACK CONTROLS
+   =================== */
+
+.playback-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.playback-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(78, 205, 196, 0.3);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.playback-btn:hover {
+    background: rgba(78, 205, 196, 0.5);
+    transform: scale(1.1);
+}
+
+.playback-btn.active {
+    background: #4ECDC4;
+}
+
+/* ===================
+   TRACK SLOTS
+   =================== */
+
+.tracks {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 340px;
+}
+
+.track {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px dashed rgba(139, 115, 85, 0.2);
+    backdrop-filter: blur(4px);
+}
+
+.track:hover {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(139, 115, 85, 0.35);
+}
+
+.track.active {
+    border-style: solid;
+    border-color: rgba(78, 205, 196, 0.5);
+    background: rgba(78, 205, 196, 0.15);
+}
+
+.track.drag-over {
+    border-color: rgba(78, 205, 196, 0.8);
+    background: rgba(78, 205, 196, 0.25);
+    transform: scale(1.02);
+}
+
+.track-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(78, 205, 196, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.track:hover .track-icon {
+    background: rgba(78, 205, 196, 0.6);
+}
+
+.track-icon.audio { background: rgba(180, 140, 200, 0.4); }
+.track:hover .track-icon.audio { background: rgba(180, 140, 200, 0.6); }
+
+.track-info {
+    flex: 1;
+}
+
+.track-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(139, 115, 85, 0.5);
+    font-weight: 500;
+}
+
+.track-name {
+    font-size: 12px;
+    color: rgba(91, 67, 53, 0.7);
+    font-weight: 500;
+}
+
+.track.active .track-name {
+    color: rgba(91, 67, 53, 0.9);
+}
+
+/* ===================
+   UNWIND TITLE
+   =================== */
+
+.title {
+    margin-top: 25px;
+    display: flex;
+    user-select: none;
+    letter-spacing: -2px;
+}
+
+.letter {
+    font-size: 52px;
+    font-weight: 700;
+    cursor: pointer;
+    color: #F7E0D6;
+    text-shadow: 
+        2px 2px 0px rgba(180, 130, 110, 0.4),
+        4px 4px 0px rgba(180, 130, 110, 0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.letter:hover {
+    transform: translateY(-4px);
+}
+
+/* Teal accent */
+.letter.accent {
+    color: #3DBCC2;
+    text-shadow: 
+        2px 2px 0px rgba(45, 140, 145, 0.4),
+        4px 4px 0px rgba(45, 140, 145, 0.2);
+}
+
+/* Coral/terracotta accent */
+.letter.accent-warm {
+    color: #E07A6C;
+    text-shadow: 
+        2px 2px 0px rgba(170, 90, 80, 0.4),
+        4px 4px 0px rgba(170, 90, 80, 0.2);
+}
+
+/* ===================
+   NAVIGATION HINTS
+   =================== */
+
+.nav-hint {
+    position: fixed;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 10px;
+    z-index: 5;
+}
+
+.nav-hint:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.nav-hint.left { 
+    left: 20px; 
+    top: 50%; 
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.nav-hint.right { 
+    right: 20px; 
+    top: 50%; 
+    transform: translateY(-50%);
+    writing-mode: vertical-rl;
+}
+
+.nav-hint.up { 
+    top: 20px; 
+    left: 50%; 
+    transform: translateX(-50%);
+}
+
+.nav-hint.down { 
+    bottom: 20px; 
+    left: 50%; 
+    transform: translateX(-50%);
+}
+
+.nav-arrow {
+    font-size: 16px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.nav-hint.left .nav-arrow,
+.nav-hint.right .nav-arrow {
+    animation: pulseHorizontal 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes pulseHorizontal {
+    0%, 100% { opacity: 0.5; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(3px); }
+}
+
+/* ===================
+   FOOTER
+   =================== */
+
+.footer-hint {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: rgba(91, 67, 53, 0.4);
+    letter-spacing: 0.5px;
+    z-index: 10;
+}
+
+/* ===================
+   RESPONSIVE
+   =================== */
+
+@media (max-width: 768px) {
+    .letter { font-size: 36px; }
+    .video-screen { width: 300px; height: 170px; }
+    .tracks { width: 300px; }
+    .nav-hint { display: none; }
+}

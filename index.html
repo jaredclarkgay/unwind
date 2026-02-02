@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNWIND</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Soft horizon -->
+    <div class="horizon"></div>
+
+    <!-- Floating orbs -->
+    <div class="orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+        <div class="orb orb-6"></div>
+        <div class="orb orb-7"></div>
+    </div>
+
+    <!-- Navigation hints -->
+    <div class="nav-hint left" onclick="navigate('left')">
+        <span class="nav-arrow">←</span>
+        <span>Games</span>
+    </div>
+    <div class="nav-hint right" onclick="navigate('right')">
+        <span>Photos</span>
+        <span class="nav-arrow">→</span>
+    </div>
+    <div class="nav-hint up" onclick="navigate('up')">
+        <span class="nav-arrow">↑</span>
+        <span>Articles</span>
+    </div>
+    <div class="nav-hint down" onclick="navigate('down')">
+        <span>Music</span>
+        <span class="nav-arrow">↓</span>
+    </div>
+
+    <!-- Main content -->
+    <div class="container">
+        <div class="mixer">
+            <!-- Video frame -->
+            <div class="video-frame">
+                <div class="video-screen" id="videoScreen" ondrop="handleVideoDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="video-placeholder">
+                        <div class="drop-hint">🎬</div>
+                        <div>Drop a video file here</div>
+                        <div style="opacity: 0.5; font-size: 10px;">or click a track below</div>
+                    </div>
+                </div>
+                <div class="playback-controls">
+                    <button class="playback-btn" id="playPauseBtn" onclick="togglePlay()">▶</button>
+                    <button class="playback-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
+                </div>
+            </div>
+
+            <!-- Track slots -->
+            <div class="tracks">
+                <div class="track" data-type="visual" onclick="handleTrackClick('visual')" ondrop="handleDrop(event, 'visual')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="track-icon">▶</div>
+                    <div class="track-info">
+                        <div class="track-label">Visual</div>
+                        <div class="track-name" id="visualTrackName">Drop file or click</div>
+                    </div>
+                    <input type="file" id="visualFileInput" accept="video/mp4,video/webm,video/ogg,video/*" hidden onchange="handleFileSelect(event, 'visual')">
+                </div>
+                <div class="track" data-type="audio1" onclick="handleTrackClick('audio1')" ondrop="handleDrop(event, 'audio1')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="track-icon audio">♫</div>
+                    <div class="track-info">
+                        <div class="track-label">Audio 1</div>
+                        <div class="track-name" id="audio1TrackName">Drop file or click</div>
+                    </div>
+                    <input type="file" id="audio1FileInput" accept="audio/mp3,audio/wav,audio/ogg,audio/m4a,audio/*" hidden onchange="handleFileSelect(event, 'audio1')">
+                </div>
+                <div class="track" data-type="audio2" onclick="handleTrackClick('audio2')" ondrop="handleDrop(event, 'audio2')" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+                    <div class="track-icon audio">♫</div>
+                    <div class="track-info">
+                        <div class="track-label">Audio 2</div>
+                        <div class="track-name" id="audio2TrackName">Drop file or click</div>
+                    </div>
+                    <input type="file" id="audio2FileInput" accept="audio/mp3,audio/wav,audio/ogg,audio/m4a,audio/*" hidden onchange="handleFileSelect(event, 'audio2')">
+                </div>
+            </div>
+        </div>
+
+        <!-- UNWIND -->
+        <div class="title">
+            <span class="letter" data-index="0">U</span>
+            <span class="letter" data-index="1">N</span>
+            <span class="letter" data-index="2">W</span>
+            <span class="letter" data-index="3">I</span>
+            <span class="letter" data-index="4">N</span>
+            <span class="letter" data-index="5">D</span>
+        </div>
+    </div>
+
+    <div class="footer-hint">Hover letters • Click to cycle colors • Arrow keys to explore</div>
+
+    <!-- Audio elements for layering -->
+    <audio id="audio1" loop></audio>
+    <audio id="audio2" loop></audio>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
